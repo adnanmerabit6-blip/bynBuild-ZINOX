@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b12">
+<title>ZINOX • Training Panel</title>
+<style>
+:root{--red:#ff294d;--bg:#090b12;--muted:#9aa3b8}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#35101d 0,transparent 36%),linear-gradient(145deg,#080a10,#121827);color:#f6f7fb;font-family:system-ui,Arial,sans-serif}
+.wrap{max-width:440px;margin:auto;padding:22px 17px 40px}
+.brand{text-align:center;margin:22px 0 25px}.brand .mark{font-size:12px;letter-spacing:5px;color:var(--red);font-weight:900}.brand h1{font-size:29px;margin:5px 0 0;letter-spacing:2px}.brand p{margin:5px 0;color:var(--muted);font-size:12px}
+.card{background:#151b29d9;border:1px solid #ffffff17;border-radius:20px;padding:19px;box-shadow:0 18px 50px #0008;backdrop-filter:blur(14px);margin:14px 0}
+h2{font-size:17px;margin:0 0 13px}.hint{color:var(--muted);font-size:12px;line-height:1.7}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff20;background:#090d16;color:white;font-size:16px;outline:none;margin:8px 0}
+button{border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:14px;color:white;background:linear-gradient(110deg,#ff294d,#b80e36);width:100%;cursor:pointer}
+button:active{transform:scale(.985)}button.secondary{background:#222b3d;border:1px solid #ffffff18}
+.error{color:#ff7890;font-size:12px;min-height:18px}.hidden{display:none!important}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timer{font-size:25px;font-weight:900;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums}
+.pill{font-size:10px;color:#ff9aae;border:1px solid #ff294d66;background:#ff294d18;padding:6px 9px;border-radius:30px}
+.feature{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff12}.feature:last-child{border:0}
+.toggle{width:60px;height:32px;border-radius:30px;background:#31394a;padding:4px;transition:.2s;flex:none}.toggle:after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.toggle.on{background:var(--red)}.toggle.on:after{transform:translateX(-28px)}
+#bubble{position:fixed;right:16px;bottom:90px;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#ff3659,#8c092c);box-shadow:0 8px 28px #ff294d66;display:grid;place-items:center;font-weight:1000;z-index:5;touch-action:none;user-select:none;border:1px solid #ffffff66}
+#panel{position:fixed;right:16px;bottom:160px;width:min(300px,calc(100vw - 32px));z-index:6;background:#101725eF;border:1px solid #ffffff2b;border-radius:18px;padding:15px;box-shadow:0 15px 45px #000b;backdrop-filter:blur(18px)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.close{width:32px;height:32px;padding:0;background:#263044}
+.note{margin-top:18px;text-align:center;color:#7f8aa1;font-size:10px;line-height:1.7}
+.status{color:#8ef0c0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><div class="mark">Z I N O X</div><h1>TRAINING PANEL</h1><p>واجهة تدريب مستقلة • نسخة تجريبية</p></header>
+  <section class="card" id="login">
+    <h2>تسجيل الدخول</h2><div class="hint">أدخل كلمة المرور للمتابعة.</div>
+    <input id="pass" type="password" placeholder="كلمة المرور" autocomplete="off">
+    <button id="loginBtn">دخول</button><div class="error" id="err"></div>
+  </section>
+  <section id="app" class="hidden">
+    <section class="card">
+      <div class="topline"><div><div class="hint">الوقت المتبقي للتجربة</div><div class="timer" id="timer">48:00:00</div></div><span class="pill">مدة تجريبية: يومان</span></div>
+      <div class="hint" id="expiryMsg">ينتهي الوصول بعد مرور 48 ساعة من أول تفعيل على هذا المتصفح.</div>
+    </section>
+    <section class="card">
+      <h2>لوحة التحكم</h2>
+      <div class="hint">هذه واجهة تدريب مستقلة ولا تتصل بـ Free Fire أو Free Fire MAX.</div>
+      <div style="height:14px"></div>
+      <button id="activate">ACTIVE • إظهار لوحة التدريب</button>
+      <div class="hint" style="margin-top:10px">سيظهر زر عائم داخل هذه الصفحة ويمكن سحبه باللمس.</div>
+    </section>
+    <section class="card">
+      <h2>إعدادات التدريب</h2>
+      <div class="feature"><div><b>AIM TRAINER</b><div class="hint">مفتاح تجريبي لواجهة التدريب فقط</div></div><div class="toggle" id="aimToggle" role="switch" aria-checked="false" tabindex="0"></div></div>
+      <div class="feature"><div><b>مؤشر التصويب</b><div class="hint">عرض مؤشر داخل صفحة التدريب</div></div><div class="toggle" id="crossToggle" role="switch" aria-checked="false" tabindex="0"></div></div>
+      <div class="status" id="status">الحالة: متوقف</div>
+    </section>
+    <div class="note">ZINOX UI • لا يمنح أفضلية داخل الألعاب ولا يتحكم بها.<br>المؤقت محلي على هذا المتصفح ويمكن إعادة ضبطه بمسح بيانات الموقع.</div>
+  </section>
+</div>
+<div id="bubble" class="hidden" aria-label="فتح لوحة التدريب">Z</div>
+<div id="panel" class="hidden">
+  <div class="panelhead"><b>ZINOX • QUICK PANEL</b><button class="close" id="closePanel">×</button></div>
+  <div class="feature"><b>AIM TRAINER</b><div class="toggle" id="aimToggle2" role="switch" aria-checked="false" tabindex="0"></div></div>
+  <div class="feature"><b>مؤشر التصويب</b><div class="toggle" id="crossToggle2" role="switch" aria-checked="false" tabindex="0"></div></div>
+  <div class="hint">لوحة تجريبية داخل الصفحة فقط.</div>
+</div>
+<script>
+const PASS='zinox-1234', DURATION=48*60*60*1000;
+const $=id=>document.getElementById(id);
+let endAt=Number(localStorage.getItem('zinoxEndAt')||0), expired=false;
+function showApp(){ $('login').classList.add('hidden'); $('app').classList.remove('hidden'); tick(); }
+$('loginBtn').onclick=()=>{if($('pass').value===PASS){if(!endAt){endAt=Date.now()+DURATION;localStorage.setItem('zinoxEndAt',String(endAt));}showApp();}else{$('err').textContent='كلمة المرور غير صحيحة';}};
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+function tick(){if(!endAt)return;let left=endAt-Date.now();if(left<=0){expired=true;$('timer').textContent='00:00:00';$('expiryMsg').textContent='انتهت مدة التجربة.';$('activate').disabled=true;$('activate').textContent='EXPIRED';$('activate').style.opacity='.45';$('bubble').classList.add('hidden');$('panel').classList.add('hidden');return;}
+let s=Math.floor(left/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+$('timer').textContent=(d?d+'d ':'')+[h,m,sec].map(v=>String(v).padStart(2,'0')).join(':');}
+setInterval(tick,1000);
+if(endAt && endAt>Date.now()) showApp(); else if(endAt && endAt<=Date.now()){showApp();tick();}
+$('activate').onclick=()=>{if(expired)return;$('bubble').classList.remove('hidden');$('status').textContent='الحالة: لوحة التدريب ظاهرة';};
+$('bubble').onclick=()=> $('panel').classList.toggle('hidden');
+$('closePanel').onclick=()=> $('panel').classList.add('hidden');
+function bindToggle(a,b,label){let state=false;function set(v){state=v;[a,b].forEach(id=>{let el=$(id);el.classList.toggle('on',v);el.setAttribute('aria-checked',String(v));});if(label==='aim')$('status').textContent='الحالة: '+(v?'وضع التدريب مفعّل':'متوقف');}
+[a,b].forEach(id=>{let el=$(id);el.onclick=()=>set(!state);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!state);}};});}
+bindToggle('aimToggle','aimToggle2','aim');bindToggle('crossToggle','crossToggle2','cross');
+let drag=false,ox=0,oy=0;
+$('bubble').addEventListener('pointerdown',e=>{drag=true;ox=e.clientX-$('bubble').offsetLeft;oy=e.clientY-$('bubble').offsetTop;$('bubble').setPointerCapture(e.pointerId);});
+$('bubble').addEventListener('pointermove',e=>{if(!drag)return;let x=Math.max(0,Math.min(innerWidth-58,e.clientX-ox)),y=Math.max(0,Math.min(innerHeight-58,e.clientY-oy));$('bubble').style.left=x+'px';$('bubble').style.top=y+'px';$('bubble').style.right='auto';$('bubble').style.bottom='auto';});
+$('bubble').addEventListener('pointerup',()=>drag=false);
+</script>
+</body></html>
